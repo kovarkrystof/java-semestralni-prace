@@ -40,5 +40,17 @@ public class Hra {
         return svet;
     }
 
+    public String vypisAktualniLokalitu() {
+        Lokalita aktualni = svet.get(hrac.getAktualniLokalitaId());
+        if (aktualni == null) {
+            return "Chyba: Aktualni lokalita neexistuje.";
+        }
+        String vychody;
+        if (aktualni.getVychody().isEmpty()) {
+            vychody = "zadne";
+        } else {
+            vychody = aktualni.getVychody().keySet().stream()
+                    .collect(Collectors.joining(", "));
+        }
 
 }
