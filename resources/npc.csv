@@ -1,0 +1,5 @@
+id;jmeno;typ;lokalitaId;zivoty;utok;dialog
+vratny;Starý vrátný;PRATELSKE;nadvori;0;0;Princi, princezna je zamčená ve věži! Klíč hlídá strážce dole v žaláři, ale bez světla tam nechoď.
+ucenec;Učenec;PRATELSKE;knihovna;0;0;Strážce v žaláři je tuhý protivník. Pokud mi přineseš meč, rád ti ho naostřím!
+strazce;Kostlivý strážce;NEPRITEL;zalar;40;20;Klíč od věže nikomu nevydám! Připrav se na boj!
+princezna;Princezna;PRATELSKE;vez;0;0;Děkuji, že jsi mě zachránil, můj princi! Společně opustíme tento hrad.

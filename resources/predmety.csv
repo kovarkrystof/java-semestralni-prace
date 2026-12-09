@@ -1,0 +1,7 @@
+id;nazev;lokalitaId;popis;utok;leceni;spotrebitelny
+pochoden;Pochodeň;nadvori;Dřevěná pochodeň napuštěná smůlou. K zapálení potřebuješ křesadlo.;0;0;false
+kresadlo;Křesadlo;nadvori;Kovové křesadlo s pazourkem. Dokáže zapálit pochodeň.;0;0;false
+mec;Rezavý meč;zbrojnice;Starý železný meč se zubatým ostřím. V boji zvýší tvůj útok na 20.;20;0;false
+lektvar;Léčivý lektvar;zbrojnice;Lahvička s rudou tekutinou. Po vypití obnoví 50 životů.;0;50;true
+svitek;Starý svitek;knihovna;Pergamen se vzkazem: Kostlivý strážce v žaláři hlídá zlatý klíč. Tupá rez mu neublíží tak jako čerstvě naostřená ocel.;0;0;false
+klic;Zlatý klíč;zalar;Těžký zdobený klíč od komnaty ve věži.;0;0;true

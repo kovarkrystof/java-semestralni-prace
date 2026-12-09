@@ -1,0 +1,7 @@
+id;nazev;popis;vychody;podminkaVstupu
+nadvori;Nádvoří;Otevřené kamenné nádvoří se starou studnou a otevřenou branou na východě.;vychod:vstupni_hala;zadna
+vstupni_hala;Vstupní hala;Rozlehlá síň s kamennými sloupy. Na severu jsou dveře do knihovny, na jihu do zbrojnice a na východě těžké zamčené dveře do věže.;zapad:nadvori,sever:knihovna,jih:zbrojnice,vychod:vez;zadna
+zbrojnice;Zbrojnice;Místnost se stojany na zbraně a starými bednami. V rohu vedou kamenné schody dolů do naprosté tmy.;sever:vstupni_hala,dolu:zalar;zadna
+knihovna;Knihovna;Tichá místnost s regály plnými knih a pracovním stolem.;jih:vstupni_hala;zadna
+zalar;Žalář;Vlhká podzemní kobka osvětlená jen hráčovou pochodní. Na stole v rohu leží zlatý klíč.;nahoru:zbrojnice;tma
+vez;Komnata ve věži;Světlá místnost na vrcholu hradní věže. Uprostřed stojí princezna.;zapad:vstupni_hala;zamceno
