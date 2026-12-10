@@ -278,7 +278,7 @@ public class Hra {
                 return "Nemas zlaty klic.";
             }
             Lokalita aktualni = svet.get(hrac.getAktualniLokalitaId());
-            if (!aktualni.getId().equals("vstupni_hala")) {
+            if  (!aktualni.getId().equals("vstupni_hala")) {
                 return "Tady nejsou zadne zamcene dvere.";
             }
             Lokalita vez = svet.get("vez");

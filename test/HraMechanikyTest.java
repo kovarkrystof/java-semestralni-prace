@@ -111,11 +111,19 @@ public class HraMechanikyTest {
         hra.zpracujPrikaz("jdi vychod");
         hra.zpracujPrikaz("jdi jih");
         hra.zpracujPrikaz("vezmi mec");
+
+        hra.zpracujPrikaz("jdi sever");
+        hra.zpracujPrikaz("jdi sever");
+        hra.zpracujPrikaz("mluv ucenec");
+        hra.zpracujPrikaz("jdi jih");
+        hra.zpracujPrikaz("jdi jih");
+
         hra.zpracujPrikaz("jdi dolu");
 
         String pokusPredBojem = hra.zpracujPrikaz("vezmi klic");
         assertEquals("Kostlivy strazce ti brani vzit klic! Nejprve ho musis porazit.", pokusPredBojem);
 
+        hra.zpracujPrikaz("utok");
         hra.zpracujPrikaz("utok");
         hra.zpracujPrikaz("utok");
 

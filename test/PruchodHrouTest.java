@@ -31,6 +31,7 @@ public class   PruchodHrouTest {
 
         hra.zpracujPrikaz("utok");
         hra.zpracujPrikaz("utok");
+        hra.zpracujPrikaz("utok");
         hra.zpracujPrikaz("vezmi klic");
 
         hra.zpracujPrikaz("jdi nahoru");
