@@ -194,10 +194,10 @@ public class SpravceSouboru {
             Map<String, Lokalita> vychoziSvet = nactiVychoziSvet();
             Map<String, Predmet> vsechnyPredmety = new HashMap<>();
             for (Lokalita lok : vychoziSvet.values()) {
-                for (Predmet p : lok.getPredmety()) {
+                for (Predmet p : new ArrayList<>(lok.getPredmety())) {
                     vsechnyPredmety.put(p.getId(), p);
+                    lok.odeberPredmet(p.getId());
                 }
-                lok.getPredmety().clear();
             }
 
             // Prepsani predane mapy svet
