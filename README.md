@@ -118,7 +118,7 @@ Postavy se dělí na přátelské a nepřátelské. Rozhovor probíhá jednoráz
 - **Správa inventáře (`vezmi <id>`, `poloz <id>`, `inventar`):**
   - Kapacita inventáře je **5 předmětů**.
   - Zlatý klíč v Žaláři nelze vzít, dokud žije Kostlivý strážce.
-  - Zapálenou pochodeň nelze položit v temném Žaláři (hra hráče upozorní, že bez světla by nic neviděl).
+  - Zapálenou pochodeň nelze položit v temném Žaláři (hra hráče upozorní, že v temném žaláři ji nelze položit).
 - **Používání předmětů (`pouzij ...`):**
   - `pouzij lektvar` – vyléčí +50 HP (max. 100 HP) a odstraní lektvar z inventáře.
   - `pouzij kresadlo pochoden` – má-li hráč oba předměty v inventáři, nastaví u pochodně stav `zapalena = true`.
@@ -131,10 +131,10 @@ Postavy se dělí na přátelské a nepřátelské. Rozhovor probíhá jednoráz
 ---
 
 ## 7. Technický návrh a splnění požadavků zadání
-- **Objektový návrh (OOP a dědičnost):** Aplikace je rozdělena do samostatných tříd podle principu jedné odpovědnosti: `Hra` (herní smyčka a zpracování příkazů), `Hrac` (stav hráče a inventář), `Lokalita` (popis, východy, předměty a NPC), `Predmet` (vlastnosti a stav předmětu), abstraktní třída `Npc` s potomky `PratelskeNpc` a `Nepritel` (dědičnost a polymorfismus) a `SpravceSouboru` (načítání a ukládání dat).
-- **Kolekce a Stream API:** Pro správu dat v paměti slouží `HashMap<String, Lokalita>` a `ArrayList<Predmet>`. Stream API a lambda výrazy jsou využity pro vyhledávání předmětů podle ID (`.stream().filter(...).findFirst()`), formátování výpisů (`.stream().map(...).collect(Collectors.joining(", "))`) a filtrování dynamického stavu při ukládání hry.
-- **Práce se soubory a výjimky:** Výchozí definice světa jsou uloženy v CSV souborech oddělených středníkem (`lokality.csv`, `predmety.csv`, `npc.csv` ve složce `resources/`). Příkaz `uloz` zapíše do souboru `save.txt` pouze dynamický stav (pozice hráče, HP, inventář, stav pochodně, odemčení věže, naostření meče, životy strážce a polohu předmětů) a příkaz `nacti` jej obnoví. Všechny I/O operace a vstupy jsou ošetřeny bloky `try-catch`.
-- **Automatizované testy (JUnit 5 + Maven):** Projekt je sestavitelný pomocí Mavenu (`pom.xml`). Sada JUnit 5 testů ověřuje pohyb mezi lokalitami, zamčené dveře bez klíče, vstup do tmy bez zapálené pochodně, kapacitu inventáře, léčení, naostření meče, souboj i kompletní integrační průchod hrou od startu na Nádvoří až po vítězný rozhovor s princeznou.
+- **Objektový návrh (OOP a dědičnost):** Aplikace je rozdělena do samostatných balíčků a tříd podle principu jedné odpovědnosti: `Main` (konzolová smyčka a vstup/výstup), `logika.Hra` (zpracování příkazů a herní pravidla), `model.Hrac` (stav hráče a inventář), `model.Lokalita` (popis, východy, předměty a NPC), `model.Predmet` (vlastnosti a stav předmětu), abstraktní třída `model.Npc` s potomky `model.PratelskeNpc` a `model.Nepritel` (dědičnost a polymorfismus přes metodu `interaguj`) a `io.SpravceSouboru` (načítání a ukládání dat).
+- **Kolekce a Stream API:** Pro správu dat v paměti slouží `HashMap<String, Lokalita>` a `ArrayList<Predmet>` chráněné navenek přes `Collections.unmodifiableMap` a `Collections.unmodifiableList`. Stream API a lambda výrazy jsou využity pro vyhledávání předmětů podle ID (`.stream().filter(...).findFirst()`), kontrolu zapálené pochodně (`.stream().anyMatch(...)`), formátování výpisů (`.stream().map(...).collect(Collectors.joining(...))`) a serializaci dynamického stavu při ukládání hry.
+- **Práce se soubory a výjimky:** Výchozí definice světa jsou uloženy v CSV souborech oddělených středníkem (`lokality.csv`, `predmety.csv`, `npc.csv` ve složce `resources/`). Příkaz `uloz` zapíše do souboru `save.txt` dynamický stav (pozice hráče, HP, inventář, stav pochodně, odemčení věže, naostření meče, životy strážce, splnění úkolu u učence a polohu předmětů) a příkaz `nacti` jej obnoví. Všechny I/O operace a vstupy jsou ošetřeny bloky `try-catch` a `IllegalArgumentException`.
+- **Automatizované testy (JUnit 5 + Maven):** Projekt je sestavitelný pomocí Mavenu (`pom.xml`). Sada JUnit 5 testů (`HracTest`, `LokalitaTest`, `HraMechanikyTest`, `PruchodHrouTest`) ověřuje logiku modelu (kapacitu inventáře, ořezání životů, útočnou sílu, práci s východy a předměty v lokalitách), herní mechaniky (zamčené dveře, tmu, léčení, naostření meče, souboj) i kompletní integrační průchod hrou od startu na Nádvoří až po vítězný rozhovor s princeznou.
 
 ---
 
@@ -153,47 +153,63 @@ Postavy se dělí na přátelské a nepřátelské. Rozhovor probíhá jednoráz
 
 ### Ukázka průchodu hrou
 ```text
-========================================
-NÁDVOŘÍ
+Vitej ve hre Zachrana princezny na hrade!
+Napis 'napoveda', pokud nevis, jake prikazy muzes pouzit.
+
+--- NÁDVOŘÍ ---
 Otevřené kamenné nádvoří se starou studnou a otevřenou branou na východě.
-Předměty: pochoden (Pochodeň), kresadlo (Křesadlo)
-Postavy: vratny (Starý vrátný)
-========================================
+Vychody: vychod
+Predmety: Pochodeň (pochoden) Křesadlo (kresadlo)
+Postavy: Starý vrátný (vratny)
+
 > mluv vratny
-Starý vrátný: "Princi, princezna je zamčená ve věži! Klíč hlídá strážce dole v žaláři, ale bez světla tam nechoď."
+Starý vrátný: "Princi, princezna je zamcena ve vezi! Klic hlida strazce dole v zalari, ale bez svetla tam nechod."
+
 > vezmi pochoden
-Sebral jsi: Pochodeň.
+Sebral jsi: Pochodeň
+
 > vezmi kresadlo
-Sebral jsi: Křesadlo.
+Sebral jsi: Křesadlo
+
 > pouzij kresadlo pochoden
-Křesadlem jsi zapálil pochodeň. Nyní jasně hoří!
+Kresadlem jsi zapalil pochoden! Nyni osvetluje cestu.
+
 > jdi vychod
-========================================
-VSTUPNÍ HALA
-Rozlehlá síň s kamennými sloupy.
-Východy: zapad, sever, jih, vychod (zamčeno)
-========================================
+
+--- VSTUPNÍ HALA ---
+Rozlehlá síň s kamennými sloupy. Na severu jsou dveře do knihovny, na jihu do zbrojnice a na východě těžké zamčené dveře do věže.
+Vychody: zapad, sever, jih, vychod
+Predmety: zadne
+Postavy: zadne
+
 > jdi jih
-========================================
-ZBROJNICE
-Místnost se stojany na zbraně. V rohu vedou schody dolů do tmy.
-Předměty: mec (Rezavý meč), lektvar (Léčivý lektvar)
-========================================
+
+--- ZBROJNICE ---
+Místnost se stojany na zbraně a starými bednami. V rohu vedou kamenné schody dolů do naprosté tmy.
+Vychody: sever, dolu
+Predmety: Rezavý meč (mec) Léčivý lektvar (lektvar)
+Postavy: zadne
+
 > vezmi mec
-Sebral jsi: Rezavý meč.
+Sebral jsi: Rezavý meč
+
 > jdi dolu
-Sestupuješ po schodech. Hořící pochodeň rozhání temnotu...
-========================================
-ŽALÁŘ
-Vlhká podzemní kobka. Cestu ke stolu se zlatým klíčem blokuje nepřítel!
-Postavy: strazce (Kostlivý strážce - 40 HP)
-========================================
+
+--- ŽALÁŘ ---
+Vlhká podzemní kobka osvětlená jen hráčovou pochodní. Na stole v rohu leží zlatý klíč.
+Vychody: nahoru
+Predmety: Zlatý klíč (klic)
+Postavy: Kostlivý strážce (strazce)
+
 > utok
-Zaútočil jsi (poškození 20). Kostlivý strážce má 20 HP.
-Kostlivý strážce tě zasáhl za 20 HP! Máš 80 HP.
+Zautocil jsi na nepritele (Kostlivý strážce) za 20 poskozeni.
+Kostlivý strážce prezil (zbyva mu 20 HP) a oplatil ti uder za 20 HP!
+Tvoje zivoty: 80/100.
+
 > utok
-Zaútočil jsi (poškození 20). Kostlivý strážce byl poražen!
-Na stole za ním leží: klic (Zlatý klíč).
+Zautocil jsi na nepritele (Kostlivý strážce) za 20 poskozeni.
+Kostlivý strážce byl porazen! Cesta ke klici je volna.
+
 > vezmi klic
-Sebral jsi: Zlatý klíč.
+Sebral jsi: Zlatý klíč
 ```
