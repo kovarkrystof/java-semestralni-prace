@@ -22,7 +22,7 @@ public class SpravceSouboru {
             try (BufferedReader br = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
                 br.readLine(); // preskoceni hlavicky
                 String radek;
-                while ((radek = br.readLine()) != null) {
+                 while ((radek = br.readLine()) != null) {
                     if (radek.isBlank()) continue;
                     String[] casti = radek.split(";", -1);
                     String id = casti[0].trim();
